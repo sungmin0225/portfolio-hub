@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Pretendard", "Pretendard Variable", -apple-system,
+    BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic",
+    "Noto Sans KR", system-ui, sans-serif;
+  --color-brand: #dc2626;
+  --radius-md: 8px;
+  --radius-lg: 8px;
+  --radius-xl: 10px;
+  --radius-2xl: 14px;
+  --radius-3xl: 16px;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  min-height: 100vh;
+  background-color: #0e1117;
+  background-image:
+    radial-gradient(55% 70% at 12% 55%, rgba(127, 29, 29, 0.55), transparent 70%),
+    radial-gradient(35% 90% at 62% 40%, rgba(220, 38, 38, 0.12), transparent 70%),
+    radial-gradient(60% 80% at 100% 85%, rgba(59, 13, 20, 0.85), transparent 72%),
+    linear-gradient(125deg, #0b0d11 0%, #1a1115 38%, #2a1216 58%, #14161a 78%, #0e1117 100%);
+  background-attachment: fixed;
+  color: #0e1117;
+  font-size: 15px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+.hero-glow {
+  background:
+    radial-gradient(56rem 26rem at 18% -14%, rgba(220, 38, 38, 0.22), rgba(220, 38, 38, 0) 62%),
+    radial-gradient(40rem 22rem at 96% 0%, rgba(127, 29, 29, 0.32), rgba(127, 29, 29, 0) 58%);
+}
+.sheet {
+  border: 1px solid #e6e0e0;
+  border-radius: 14px;
+  background: #ffffff;
+  box-shadow: 0 22px 48px -34px rgba(0, 0, 0, 0.8);
+}
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  padding: 10px 18px; border-radius: 8px; font-size: 14px; font-weight: 600;
+  line-height: 1.2; transition: background 0.16s ease, border-color 0.16s ease;
+}
+.btn-primary {
+  background: linear-gradient(180deg, #1c1c1f, #0e1117); color: #fff;
+  box-shadow: inset 0 0 0 1px rgba(220, 38, 38, 0.55), 0 12px 28px -14px rgba(220, 38, 38, 0.85);
+}
+.btn-ghost { border: 1px solid #e6e0e0; background: #fff; color: #26201f; }
+.btn-ghost:hover { background: #f7f3f3; }
+:where(a, button, [tabindex]):focus-visible {
+  outline: 2px solid rgba(220, 38, 38, 0.65); outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition-duration: 0.01ms !important; }
+}
