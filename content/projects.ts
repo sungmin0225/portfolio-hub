@@ -35,7 +35,7 @@ export const projects: Project[] = [
       {
         label: "라이브 데모",
         url: "https://b2b-ax-gonogo-copilot.vercel.app/",
-        repo: "https://github.com/sungmin0225/b2b-ax-gonogo-Muse",
+        repo: "https://github.com/sungmin0225/b2b-ax-gonogo-copilot",
       },
     ],
   },
@@ -59,7 +59,7 @@ export const projects: Project[] = [
       {
         label: "라이브 데모",
         url: "https://eval-copilot-dun.vercel.app/",
-        repo: "https://github.com/sungmin0225/eval-Muse",
+        repo: "https://github.com/sungmin0225/eval-copilot",
       },
     ],
   },
