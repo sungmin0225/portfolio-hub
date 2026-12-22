@@ -30,7 +30,7 @@ export default async function ProjectPage({
   return (
     <main className="mx-auto w-full max-w-4xl px-5 pb-24 pt-10 sm:px-8">
       <Link href="/" className="text-sm font-bold text-white/80 hover:text-white">
-        ← 포트폴리오 허브
+        ← Event Ops 흐름으로
       </Link>
       <article className="sheet mt-6 p-6 sm:p-10">
         <p className="text-xs font-bold tracking-wide text-red-700">{p.axis}</p>

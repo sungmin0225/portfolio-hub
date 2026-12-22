@@ -2,7 +2,7 @@
   "name": "portfolio-hub",
   "version": "0.1.0",
   "private": true,
-  "description": "판정은 규칙, 설명은 AI — 통합 포트폴리오 허브",
+  "description": "행사 운영, 하나의 흐름으로 — Event Ops 허브 (등록·심사·매칭·네트워킹)",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
