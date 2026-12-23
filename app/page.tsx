@@ -3,7 +3,8 @@ import { stages, handoffs, roadmap } from "@/content/event-ops";
 import { projects } from "@/content/projects";
 
 const notionUrl = process.env.NEXT_PUBLIC_NOTION_URL;
-const others = projects.filter((p) => p.slug !== "event-ops");
+const flagship = projects.find((p) => p.slug === "bidops-os");
+const others = projects.filter((p) => p.slug !== "event-ops" && p.slug !== "bidops-os");
 
 export default function Home() {
   return (
@@ -50,6 +51,41 @@ export default function Home() {
           있습니다.
         </p>
       </header>
+
+      {flagship ? (
+        <section id="bidops-os" className="sheet mt-10 p-6 sm:p-8">
+          <p className="text-xs font-bold tracking-wide text-red-700">{flagship.axis}</p>
+          <h2 className="mt-2 text-2xl font-extrabold leading-tight sm:text-3xl">{flagship.title}</h2>
+          <p className="mt-2 text-sm leading-relaxed text-neutral-700">{flagship.problem}</p>
+          {flagship.flow ? (
+            <div className="mt-5 flex flex-wrap items-center gap-2 text-xs font-bold">
+              {flagship.flow.map((f, i) => (
+                <span key={f} className="flex items-center gap-2">
+                  <span className="rounded-full bg-red-50 px-3 py-1 text-red-800 ring-1 ring-red-100">{f}</span>
+                  {i < flagship.flow!.length - 1 ? <span aria-hidden>→</span> : null}
+                </span>
+              ))}
+            </div>
+          ) : null}
+          <div className="mt-6 flex flex-wrap items-end gap-3">
+            <span className="text-4xl font-extrabold tabular-nums">{flagship.metric}</span>
+            <span className="pb-1 text-xs text-neutral-500">{flagship.metricLabel}</span>
+          </div>
+          <div className="mt-6 flex flex-wrap gap-2">
+            {flagship.demos.map((d) => (
+              <a key={d.url} href={d.url} target="_blank" rel="noreferrer" className="btn btn-primary">
+                {d.label}
+              </a>
+            ))}
+            <Link href={`/projects/${flagship.slug}`} className="btn btn-ghost">
+              설계 판단 보기
+            </Link>
+          </div>
+          <p className="mt-4 text-xs leading-relaxed text-neutral-500">
+            저장소는 비공개이며, 공개 데모의 리드·발주처·수치는 모두 가상 데이터입니다. LLM 자격요건 추출 1종만 실제 API에 연결되어 있고 나머지 에이전트는 Phase 2 예정입니다.
+          </p>
+        </section>
+      ) : null}
 
       <section id="flow" className="mt-14">
         <h2 className="text-2xl font-extrabold text-white sm:text-3xl">

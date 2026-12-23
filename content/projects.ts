@@ -16,6 +16,36 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    slug: "bidops-os",
+    axis: "진단/제안 → 수주 → 운영 | 대표 프로덕트",
+    title: "BidOps OS — B2G/B2B 입찰 리드 판단 대시보드 (Phase 1 MVP)",
+    problem:
+      "공공입찰 공고와 기업 제안 문의가 동시에 들어오면 사전규격과 본공고의 변경점, 자격 요건, 마감 일정이 흩어져 참여 여부를 매번 사람이 다시 확인한다.",
+    structure:
+      "배치 수집 → notice_stage 분리와 동일 건 연결 → MAIN_BID Diff → 자격 3단계 판정과 보수적 AUTO_DROP → G1 승인 → LLM 자격요건 추출",
+    metric: "97.9%",
+    metricLabel: "합성 골든셋 24건 자격요건 추출 필드 정확도 (실측)",
+    detail: [
+      "라이브 데모: https://bidops-os.vercel.app (Phase 1 데모 | 가상 데이터, 저장소 비공개). AI 추출 실측 리포트: https://bidops-os.vercel.app/eval",
+      "사전규격과 본공고를 별도 레코드로 두고 relationKey가 같을 때 자동 연결하며, Diff 변경점과 연결된 사전규격 지문까지 승인 해시(subject_hash)에 넣어 내용이 바뀌면 승인을 무효화합니다.",
+      "샘플 리드 39건을 IT 구축 7, 데이터 분석 4, 전략 컨설팅 4, SaaS 도입 4, AX 교육 16, 보안/인프라 4로 구성했고, 실제 LLM 자격요건 추출 API 1종(Groq openai/gpt-oss-120b 우선, Gemini 3.5 Flash-Lite 폴백)을 연결했습니다.",
+      "골든셋 24건 실측: JSON 유효 24/24, 종합 필드 정확도 97.9%, 자격요건 F1 98.6%, 인증 100.0%, 리스크 플래그 98.4%, 근거 인용 원문 일치 94/94 (100.0%), 지연 중앙값 3788ms (Gemini 24건 (모든 케이스에서 Groq 우선 호출 후 429 한도로 Gemini 폴백)). 실패 사례도 /eval에 그대로 공개합니다.",
+      "검증: Vitest 단위 테스트 107/107, Playwright 라이브 E2E 159/159 (데스크톱 1440x900, 모바일 390x844, 콘솔 오류 0, 가로 넘침 0). 37개 테이블 스키마(0001)와 에이전트 런타임(0002) SQL을 저장소에 포함했습니다.",
+      "운영 탭(담당자 지정, KPI, 마일스톤, WBS)은 다음 마일스톤으로 Phase 2 예정입니다. 수익성 점수는 변동비/이익률 규칙 엔진(Phase 4 예정) 연결 전까지 계산하지 않고 Phase 4 예정으로 표시합니다. 기획과 코드 초안은 Claude Pro, 리서치와 교차 검수는 Gemini Pro, 지시와 검증은 AI 비서가 맡는 AI 협업 방식으로 만들었습니다.",
+    ],
+    decisions: [
+      "필수 자격 미달이 확정된 경우에만 자동 DROP하고 확인 필요는 검토 대기로 남겨, 낮은 적합도만으로 참여 기회를 버리지 않게 했습니다.",
+      "우선협상대상자(PREFERRED_BIDDER)와 미수주(LOST)를 수주 확정(WON)과 분리해 지식 DB/RAG 참조 대상을 WON 제안서로만 제한하는 설계를 유지했습니다.",
+      "판정과 계산은 규칙 엔진이 맡고 LLM은 자격요건 구조화 1개 엔드포인트에만 연결해, 근거 없는 자동 판정을 만들지 않았습니다.",
+    ],
+    flow: ["진단/제안 (RFP 수주 에이전트 v2)", "수주 (BidOps OS Phase 1)", "운영 탭 (Phase 2 예정: 담당자 지정, KPI, 마일스톤, WBS)"],
+    demos: [
+      { label: "BidOps OS 라이브 데모", url: "https://bidops-os.vercel.app/" },
+      { label: "AI 추출 Eval 리포트", url: "https://bidops-os.vercel.app/eval" },
+      { label: "RFP 수주 에이전트 v2", url: "https://b2b-ax-gonogo-copilot.vercel.app/agent" },
+    ],
+  },
+  {
     slug: "ax-gonogo",
     axis: "전략 · 데이터 기반 판단",
     title: "B2B AX Go/No-Go 판단 코파일럿",
